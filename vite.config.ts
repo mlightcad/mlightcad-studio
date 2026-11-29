@@ -1,4 +1,11 @@
-import { existsSync, readdirSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  writeFileSync
+} from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -94,6 +101,62 @@ const LIBREDWG_WORKER_SRC = `${LIBREDWG_DIST}/${LIBREDWG_PARSER_WORKER_FILE}`
 const LIBREDWG_WASM_SRC = `${LIBREDWG_DIST}/${LIBREDWG_PARSER_WASM_FILE}`
 const VIEWER_RUNTIME_SRC = `./node_modules/@mlightcad/cad-html-plugin/dist/${VIEWER_RUNTIME_FILE}`
 
+const PDF_PLUGIN_ENTRY =
+  './node_modules/@mlightcad/cad-pdf-plugin/dist/cad-pdf-plugin.js'
+const PDF_WORKER_FILE = 'pdf.worker.mjs'
+const PDF_WORKER_SRC = `./node_modules/.cache/mlightcad-studio/${PDF_WORKER_FILE}`
+
+/**
+ * cad-pdf-plugin 1.8.0 publishes PDF.js's worker as an inline data: URL.
+ * WebView2 cannot dynamically import that URL, making PDF.js fall back to its
+ * fake worker and report an error. Extract the shipped worker into a regular
+ * same-origin asset and point the plugin's worker URL at it, leaving the
+ * dependency untouched on disk.
+ */
+const pdfWorker = (() => {
+  const entryPath = resolve(__dirname, PDF_PLUGIN_ENTRY)
+  if (!existsSync(entryPath)) return undefined
+  const entry = readFileSync(entryPath, 'utf8')
+  const chunkName = entry.match(
+    /from "(\.\/cad-pdf-plugin-cad-pdf-plugin-[^"]+\.js)"/
+  )?.[1]
+
+  const chunkPath = chunkName
+    ? realpathSync(resolve(dirname(entryPath), chunkName))
+    : ''
+  const chunk = chunkPath ? readFileSync(chunkPath, 'utf8') : ''
+  const inlineWorker = chunk.match(
+    /const ([\w$]+) = new URL\("data:text\/javascript;base64,([^"]+)", import\.meta\.url\)/
+  )
+  if (!chunkPath || !inlineWorker) {
+    console.warn(
+      '[mlightcad-studio] Could not extract the cad-pdf-plugin worker; ' +
+        'PDF import keeps using the inline data: URL and may fail in WebView2.'
+    )
+    return undefined
+  }
+
+  const outputPath = resolve(__dirname, PDF_WORKER_SRC)
+  mkdirSync(dirname(outputPath), { recursive: true })
+  writeFileSync(outputPath, Buffer.from(inlineWorker[2], 'base64'))
+  return { chunkPath, declaration: inlineWorker[0], urlVariable: inlineWorker[1] }
+})()
+
+const pdfWorkerUrlPlugin = {
+  name: 'pdf-worker-url',
+  enforce: 'pre' as const,
+  transform(code: string, id: string) {
+    if (!pdfWorker || resolve(id) !== pdfWorker.chunkPath) return null
+
+    // Rewrite the declaration itself rather than only the later
+    // `workerSrc = <var>.href` assignment: dropping the multi-megabyte base64
+    // literal entirely avoids leaving it in the bundle as dead code.
+    const declaration = `const ${pdfWorker.urlVariable} = new URL("./assets/${PDF_WORKER_FILE}", document.baseURI)`
+    if (!code.includes(pdfWorker.declaration)) return null
+    return { code: code.replace(pdfWorker.declaration, declaration), map: null }
+  }
+}
+
 /**
  * Packages that the viewer loads lazily through dynamic `import()`.
  *
@@ -123,8 +186,18 @@ export default defineConfig(({ command, mode }) => {
 
   const plugins = [
     vue(),
+    ...(pdfWorker ? [pdfWorkerUrlPlugin] : []),
     viteStaticCopy({
       targets: [
+        ...(pdfWorker
+          ? [
+              {
+                src: PDF_WORKER_SRC,
+                dest: 'assets',
+                rename: { stripBase: true as const }
+              }
+            ]
+          : []),
         {
           src: MTEXT_WORKER_SRC,
           dest: 'assets',
