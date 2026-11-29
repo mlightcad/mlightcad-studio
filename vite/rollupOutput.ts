@@ -96,7 +96,13 @@ const VENDOR_PACKAGE_PATTERNS = [
  * chunk keeps those edges cheap.
  */
 function isSharedVirtualModule(id: string): boolean {
-  return id.startsWith('\0') || id.startsWith('\u0000')
+  // Match the named helpers only: `\0` also prefixes CommonJS proxy modules
+  // generated for large CJS deps (OpenCV, loaded by the lazy PaddleOCR
+  // chunk). Treating every `\0` module as shared would merge that payload into
+  // this eagerly imported chunk.
+  if (id.startsWith('\0vite/')) return true
+  const name = id.slice(id.startsWith('\0') ? 1 : 0)
+  return name === 'commonjsHelpers.js' || name === 'commonjs-dynamic-modules'
 }
 
 function matchVendorPackage(id: string): boolean {
@@ -106,6 +112,7 @@ function matchVendorPackage(id: string): boolean {
 
 /** Export plugins that ship a separate lazy `/register` entry. */
 const PLUGIN_PACKAGE_IDS = [
+  'cad-paddleocr-plugin',
   'cad-pdf-plugin',
   'cad-html-plugin',
   'cad-svg-plugin',
