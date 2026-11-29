@@ -6,6 +6,7 @@ import {
   realpathSync,
   writeFileSync
 } from 'node:fs'
+import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -101,6 +102,68 @@ const LIBREDWG_WORKER_SRC = `${LIBREDWG_DIST}/${LIBREDWG_PARSER_WORKER_FILE}`
 const LIBREDWG_WASM_SRC = `${LIBREDWG_DIST}/${LIBREDWG_PARSER_WASM_FILE}`
 const VIEWER_RUNTIME_SRC = `./node_modules/@mlightcad/cad-html-plugin/dist/${VIEWER_RUNTIME_FILE}`
 
+/**
+ * ONNX Runtime WASM files loaded by PaddleOCR (via
+ * `@mlightcad/cad-paddleocr-plugin`) on the first OCR use.
+ *
+ * The plugin points ORT at `./vendor/onnxruntime/`, so these must be copied
+ * next to the app bundle. Only the `.jsep` pair is needed: the ORT build that
+ * PaddleOCR.js loads references that wasm variant.
+ */
+const ORT_WASM_FILES = [
+  'ort-wasm-simd-threaded.jsep.mjs',
+  'ort-wasm-simd-threaded.jsep.wasm'
+] as const
+
+/**
+ * Locates `onnxruntime-web/dist` from the installed paddleocr plugin so the
+ * copied WASM matches the SDK version the plugin imports. `onnxruntime-web`
+ * is not a direct dependency, so resolve from the plugin's (real) package
+ * path — pnpm nests it beside the junction target, not beside the wish path.
+ */
+const onnxRuntimeDist = (() => {
+  try {
+    const pluginPkg = realpathSync(
+      resolve(__dirname, 'node_modules/@mlightcad/cad-paddleocr-plugin/package.json')
+    )
+    const requireFromPlugin = createRequire(pluginPkg)
+    const dir = dirname(requireFromPlugin.resolve('onnxruntime-web'))
+    if (existsSync(resolve(dir, ORT_WASM_FILES[0]))) {
+      return dir.replace(/\\/g, '/')
+    }
+  } catch {
+    /* optional: OCR stays unavailable without the wasm assets */
+  }
+  return undefined
+})()
+
+/**
+ * Real path of the PaddleOCR.js ESM entry (`@paddleocr/paddleocr-js`).
+ *
+ * It is a nested dependency, so it is absent from the top-level
+ * `node_modules`. Dev mode aliases it to this real path so that the worker
+ * entry it creates via `new URL('./assets/…', import.meta.url)` is served by
+ * Vite's asset pipeline instead of resolving under `.vite/deps`.
+ */
+const paddleOcrJsEntry = (() => {
+  try {
+    const pluginPkg = realpathSync(
+      resolve(__dirname, 'node_modules/@mlightcad/cad-paddleocr-plugin/package.json')
+    )
+    // pnpm places the plugin's dependencies beside the real package dir.
+    const candidates = [
+      resolve(dirname(pluginPkg), '../../@paddleocr/paddleocr-js/dist/index.mjs'),
+      resolve(__dirname, 'node_modules/@paddleocr/paddleocr-js/dist/index.mjs')
+    ]
+    for (const candidate of candidates) {
+      if (existsSync(candidate)) return realpathSync(candidate)
+    }
+  } catch {
+    /* optional peer: OCR stays unavailable in dev */
+  }
+  return undefined
+})()
+
 const PDF_PLUGIN_ENTRY =
   './node_modules/@mlightcad/cad-pdf-plugin/dist/cad-pdf-plugin.js'
 const PDF_WORKER_FILE = 'pdf.worker.mjs'
@@ -183,6 +246,12 @@ export default defineConfig(({ command, mode }) => {
     )
   }
   const hasLibreDwgWasm = existsSync(resolve(__dirname, LIBREDWG_WASM_SRC))
+  if (!onnxRuntimeDist) {
+    console.warn(
+      '[mlightcad-studio] onnxruntime-web not found — PaddleOCR wasm will be unavailable. ' +
+        'Reinstall @mlightcad/cad-paddleocr-plugin to enable local OCR.'
+    )
+  }
 
   const plugins = [
     vue(),
@@ -226,6 +295,14 @@ export default defineConfig(({ command, mode }) => {
                 rename: { stripBase: true as const }
               }
             ]
+          : []),
+        // PaddleOCR resolves `./vendor/onnxruntime/` against the page base.
+        ...(onnxRuntimeDist
+          ? ORT_WASM_FILES.map(file => ({
+              src: `${onnxRuntimeDist}/${file}`,
+              dest: 'vendor/onnxruntime',
+              rename: { stripBase: true as const }
+            }))
           : [])
       ]
     })
@@ -263,7 +340,10 @@ export default defineConfig(({ command, mode }) => {
             'node_modules/@mlightcad/cad-simple-viewer/dist/cad-simple-viewer-file-open-panel.js'
           )
         },
-        ...examplePeerPackageAliases(__dirname)
+        ...examplePeerPackageAliases(__dirname),
+        ...(command === 'serve' && paddleOcrJsEntry
+          ? [{ find: '@paddleocr/paddleocr-js', replacement: paddleOcrJsEntry }]
+          : [])
       ]
     },
     optimizeDeps: {
@@ -279,7 +359,17 @@ export default defineConfig(({ command, mode }) => {
               '@mlightcad/pdf-renderer > pako'
             ]
           : [],
-      exclude: command === 'serve' ? LAZY_VIEWER_PACKAGES : []
+      exclude:
+        command === 'serve'
+          ? [
+              ...LAZY_VIEWER_PACKAGES,
+              // Served from their real package paths: pre-bundling relocates
+              // PaddleOCR.js's `new URL('./assets/worker-entry…')` under
+              // `.vite/deps`, where the 11 MB worker file does not exist.
+              '@mlightcad/cad-paddleocr-plugin',
+              '@paddleocr/paddleocr-js'
+            ]
+          : []
     },
     server: {
       port: 5173,
