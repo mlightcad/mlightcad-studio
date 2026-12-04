@@ -5,3 +5,5 @@ allowBuilds:
   esbuild: true
   protobufjs: true
   vue-demi: true
+patchedDependencies:
+  '@mlightcad/cad-llm-plugin@1.8.2': patches/@mlightcad__cad-llm-plugin@1.8.2.patch
