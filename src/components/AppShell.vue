@@ -28,6 +28,15 @@
           <button
             type="button"
             class="nav-item"
+            :class="{ 'is-active': page === 'fonts' }"
+            @click="page = 'fonts'"
+          >
+            <AppIcon name="font" :size="18" />
+            <span>{{ t.nav.fonts }}</span>
+          </button>
+          <button
+            type="button"
+            class="nav-item"
             :class="{ 'is-active': page === 'about' }"
             @click="page = 'about'"
           >
@@ -56,9 +65,11 @@
           >
             <AppIcon name="sidebar" :size="17" />
           </button>
-          <div v-if="page === 'about'" class="page-heading">
-            <AppIcon name="info" :size="17" />
-            <span>{{ t.about.pageTitle }}</span>
+          <div v-if="page !== 'home'" class="page-heading">
+            <AppIcon :name="page === 'fonts' ? 'font' : 'info'" :size="17" />
+            <span>
+              {{ page === 'fonts' ? t.fonts.pageTitle : t.about.pageTitle }}
+            </span>
           </div>
         </div>
         <div class="topbar-end">
@@ -120,6 +131,7 @@
             @remove-recent="emit('remove-recent', $event)"
             @file="emit('file', $event)"
           />
+          <FontsScreen v-else-if="page === 'fonts'" key="fonts" />
           <AboutScreen v-else key="about" />
         </Transition>
       </div>
@@ -140,6 +152,7 @@ import {
 } from '../i18n'
 import AboutScreen from './AboutScreen.vue'
 import AppIcon from './AppIcon.vue'
+import FontsScreen from './FontsScreen.vue'
 import WelcomeScreen from './WelcomeScreen.vue'
 
 defineProps<{
@@ -157,8 +170,8 @@ const emit = defineEmits<{
 
 const t = hostMessages
 
-/** Play it safe: the launcher only knows Home and About for now. */
-const page = ref<'home' | 'about'>('home')
+/** Play it safe: the launcher only knows Home, Fonts and About for now. */
+const page = ref<'home' | 'fonts' | 'about'>('home')
 
 const SIDEBAR_HIDDEN_KEY = 'mlightcad.sidebar.hidden'
 

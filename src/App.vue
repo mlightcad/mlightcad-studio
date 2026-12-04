@@ -32,7 +32,7 @@
         :paper-space-background="ACGI_PAPER_SPACE_BACKGROUND"
         :disable-export="false"
         @create="onViewerCreate"
-        :base-url="BASE_URL"
+        :base-url="CAD_DATA_BASE_URL"
       />
     </div>
   </div>
@@ -82,8 +82,7 @@ import {
   ACGI_PAPER_SPACE_BACKGROUND
 } from './openOptions'
 import { store, type RecentFile } from './store'
-
-const BASE_URL = 'https://cdn.jsdelivr.net/gh/mlightcad/cad-data@main/'
+import { CAD_DATA_BASE_URL } from './localFonts'
 
 const showViewer = computed(
   () => store.selectedFile != null || store.isNewDrawing
