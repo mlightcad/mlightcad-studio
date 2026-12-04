@@ -14,6 +14,13 @@
       <div v-if="!desktop" class="notice">{{ t.fonts.desktopOnly }}</div>
 
       <template v-else>
+        <div class="benefit">
+          <span class="benefit-icon">
+            <AppIcon name="bolt" :size="16" />
+          </span>
+          <span>{{ t.fonts.localBenefit }}</span>
+        </div>
+
         <label class="field-label" for="font-folder-input">
           {{ t.fonts.folderLabel }}
         </label>
@@ -75,7 +82,7 @@
         <p v-else class="status">{{ t.fonts.notConfigured }}</p>
 
         <p class="hint">{{ t.fonts.applyHint }}</p>
-        <button type="button" class="link" @click="openRepo">
+        <button type="button" class="link" @click="downloadOpen = true">
           <AppIcon name="github" :size="15" />
           <span>{{ t.fonts.getFonts }}</span>
         </button>
@@ -100,13 +107,14 @@
     </section>
 
     <PageFooter />
+
+    <FontDownloadDialog v-model:open="downloadOpen" />
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 
-import { openExternal } from '../desktop/links'
 import { isTauri } from '../desktop/platform'
 import { hostMessages } from '../i18n'
 import {
@@ -117,10 +125,13 @@ import {
   refreshLocalFontLibrary
 } from '../localFonts'
 import AppIcon from './AppIcon.vue'
+import FontDownloadDialog from './FontDownloadDialog.vue'
 import PageFooter from './PageFooter.vue'
 
 const t = hostMessages
 const desktop = isTauri()
+
+const downloadOpen = ref(false)
 
 const draft = ref(localFontState.path ?? '')
 
@@ -161,10 +172,6 @@ const onRescan = async () => {
 
 const onClear = async () => {
   await clearLocalFontFolder()
-}
-
-const openRepo = () => {
-  void openExternal('https://github.com/mlightcad/cad-data')
 }
 </script>
 
@@ -317,6 +324,29 @@ const openRepo = () => {
   padding: 12px 14px;
   border: 1px dashed rgba(120, 160, 220, 0.24);
   border-radius: 10px;
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px 14px;
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(59, 130, 246, 0.16),
+    rgba(59, 130, 246, 0.07)
+  );
+  color: #b9d4fc;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.benefit-icon {
+  flex: none;
+  margin-top: 2px;
+  color: #7fb0ff;
 }
 
 .status.error {

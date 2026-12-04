@@ -69,6 +69,14 @@ let localByBasename = new Map<string, LocalFontFile>()
 
 let originalFetch: typeof window.fetch | null = null
 
+/**
+ * Pristine `fetch` that bypasses the local-font interceptor. Font downloads
+ * must always reach the network, even while a local folder is configured and
+ * the interceptor would serve those URLs from disk.
+ */
+export const getPristineFetch = (): typeof window.fetch =>
+  originalFetch ?? window.fetch.bind(window)
+
 let remoteCatalog: RemoteFontEntry[] | null = null
 let remoteCatalogAt = 0
 let remoteRefresh: Promise<RemoteFontEntry[]> | null = null
@@ -107,6 +115,10 @@ const rebuildIndex = (files: LocalFontFile[]) => {
     if (!localByBasename.has(key)) localByBasename.set(key, font)
   }
 }
+
+/** Scans an arbitrary folder (not necessarily the configured one) for fonts. */
+export const listFontFiles = (path: string): Promise<LocalFontFile[]> =>
+  scanFontFolder(path)
 
 const scanFontFolder = async (root: string): Promise<LocalFontFile[]> => {
   const files: LocalFontFile[] = []
