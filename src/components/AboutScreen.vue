@@ -8,6 +8,7 @@
             <span class="wordmark-light">MLight</span>
             <span class="wordmark-accent">CAD</span>
           </span>
+          <span class="version">v{{ appVersion }}</span>
         </div>
         <h1 class="tagline">{{ t.about.tagline }}</h1>
         <p class="desc">{{ t.about.description }}</p>
@@ -117,6 +118,7 @@
 </template>
 
 <script setup lang="ts">
+import { version as appVersion } from '../../package.json'
 import { hostMessages } from '../i18n'
 import { openExternal } from '../desktop/links'
 import AppIcon from './AppIcon.vue'
@@ -199,6 +201,16 @@ const open = (url: string) => {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.version {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .tagline {

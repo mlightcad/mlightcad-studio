@@ -77,7 +77,7 @@ Useful scripts:
 
 ## Versioning
 
-The desktop app tracks the version of its CAD engine. `package.json → dependencies["@mlightcad/cad-editor"]` is the single source of truth, and the app version must match it (currently **1.8.0-preview.6**). Tauri reads the version from `package.json` through `tauri.conf.json → version`, so installers automatically use the same number.
+The desktop app tracks the version of its CAD engine. `package.json → dependencies["@mlightcad/cad-editor"]` is the single source of truth, and the app version must match it (currently **1.8.2**). The welcome and About screens read `package.json → version` directly, while Tauri reads the same version through `tauri.conf.json → version`, so the UI and installers automatically use the same number.
 
 When MLightCAD publishes a new version:
 
@@ -110,7 +110,7 @@ pnpm release --preview
 pnpm release 1.7.9
 ```
 
-The script creates an annotated `vX.Y.Z` tag and pushes it to `origin`. Pushing the tag triggers the **Desktop Release** workflow, which builds Windows, Linux and macOS bundles in parallel and attaches them to a draft GitHub Release. Preview tags (`-preview.N`) are published as pre-releases.
+The script creates an annotated `vX.Y.Z` tag and pushes it to `origin`. Pushing the tag triggers the **Desktop Release** workflow, which builds Windows, Linux and macOS bundles in parallel and attaches them to a GitHub Release. Stable tags are published immediately; preview tags (`-preview.N`) remain draft pre-releases for manual review.
 
 ## CI/CD
 
@@ -118,7 +118,7 @@ The script creates an annotated `vX.Y.Z` tag and pushes it to `origin`. Pushing 
 - **`.github/workflows/release.yml`** — runs for `v*` tags or manual dispatch. Matrix builds:
   - `windows-latest` → NSIS + MSI installers
   - `ubuntu-22.04` → AppImage + Debian package
-  - `macos-14` → universal DMG (Apple Silicon + Intel)
+  - `macos-15` → universal DMG (Apple Silicon + Intel)
 
 macOS signing/notarization is optional. Set the `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY`, `APPLE_ID`, `APPLE_PASSWORD` and `APPLE_TEAM_ID` secrets to enable it; otherwise unsigned artifacts are produced. Windows artifacts are currently unsigned as well.
 
