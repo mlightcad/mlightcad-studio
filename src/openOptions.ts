@@ -1,7 +1,7 @@
 /**
  * Local mirrors of `@mlightcad/cad-simple-viewer` / `@mlightcad/data-model`
  * constants so the upload screen does not pull the CAD viewer stack into the
- * initial bundle. Values must stay in sync with the libraries (1.7.x).
+ * initial bundle. Values must stay in sync with the installed libraries.
  */
 export enum AcEdOpenMode {
   Read = 0,

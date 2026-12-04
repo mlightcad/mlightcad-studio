@@ -5,6 +5,7 @@
         <h1 class="title">
           <span class="title-light">MLightCAD</span>
           <span class="title-accent">Studio</span>
+          <span class="version">v{{ appVersion }}</span>
         </h1>
         <p class="lede">{{ t.welcome.subtitle }}</p>
         <div class="actions">
@@ -160,6 +161,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue'
 
+import { version as appVersion } from '../../package.json'
 import { hostMessages } from '../i18n'
 import type { RecentFile } from '../store'
 import AppIcon from './AppIcon.vue'
@@ -297,6 +299,20 @@ const handleBrowserFile = (event: Event) => {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.version {
+  display: inline-block;
+  margin-inline-start: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: normal;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 .lede {

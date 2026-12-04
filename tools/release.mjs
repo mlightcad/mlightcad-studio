@@ -205,5 +205,5 @@ run(`git push origin ${tag}`);
 console.log(`✅ Tag ${tag} pushed. The Desktop Release workflow will build`);
 console.log('   Windows (NSIS/MSI), Linux (AppImage/deb) and macOS (universal dmg)');
 console.log(
-  `   bundles and attach them to a ${isPreview ? 'pre-release' : 'draft release'}.`
+  `   bundles and attach them to a ${isPreview ? 'draft pre-release' : 'published release'}.`
 );
