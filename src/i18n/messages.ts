@@ -15,6 +15,7 @@ export interface FontsMessages {
   clear: string
   notConfigured: string
   desktopOnly: string
+  localBenefit: string
   scanning: string
   noFonts: string
   fontsFound: string
@@ -24,6 +25,20 @@ export interface FontsMessages {
   applyHint: string
   getFonts: string
   scanFailed: string
+  dlTitle: string
+  dlDesc: string
+  dlStart: string
+  dlPreparing: string
+  dlSummary: string
+  dlNone: string
+  dlDone: string
+  dlCancelled: string
+  dlFailed: string
+  dlNetworkHint: string
+  dlRetry: string
+  dlCancelDownload: string
+  dlClose: string
+  dlUseFolder: string
 }
 
 export interface WelcomeMessages {
@@ -155,6 +170,8 @@ const en: HostMessages = {
       'No local font folder configured. Fonts are loaded from the online repository.',
     desktopOnly:
       'A local font folder is only available in the desktop app.',
+    localBenefit:
+      'Local fonts open drawings faster and work fully offline. Without them, the required fonts are downloaded on demand over the network.',
     scanning: 'Scanning folder…',
     noFonts: 'No supported font files were found in this folder.',
     fontsFound: '{count} font files found',
@@ -164,7 +181,24 @@ const en: HostMessages = {
     applyHint:
       'Fonts added to the folder are picked up the next time you open or create a drawing.',
     getFonts: 'Download fonts from GitHub',
-    scanFailed: 'Could not read this folder:'
+    scanFailed: 'Could not read this folder:',
+    dlTitle: 'Download Fonts',
+    dlDesc:
+      'Download fonts from the online repository (GitHub) into a folder on this computer so drawings render even when offline.',
+    dlStart: 'Start download',
+    dlPreparing: 'Fetching font list…',
+    dlSummary:
+      '{count} font file(s) to download · {skipped} already in the folder',
+    dlNone: 'All fonts from the online catalog already exist in this folder.',
+    dlDone: 'Downloaded {count} font file(s) · {skipped} skipped',
+    dlCancelled: 'Download cancelled — {count} file(s) completed',
+    dlFailed: '{count} file(s) failed to download:',
+    dlNetworkHint:
+      'Could not reach the font repository (GitHub / jsDelivr). Check your internet connection or VPN/proxy settings, then try again.',
+    dlRetry: 'Retry',
+    dlCancelDownload: 'Cancel download',
+    dlClose: 'Close',
+    dlUseFolder: 'Use this folder'
   },
   welcome: {
     subtitle: 'Open a DWG or DXF drawing and start efficient CAD work',
@@ -259,6 +293,8 @@ const zh: HostMessages = {
     clear: '仅使用在线字体',
     notConfigured: '尚未配置本地字体文件夹，字体将从在线仓库加载。',
     desktopOnly: '本地字体文件夹仅在桌面版中可用。',
+    localBenefit:
+      '使用本地字体可以更快地打开图纸，而且完全无需联网；否则将需要联网，按需下载所需字体。',
     scanning: '正在扫描文件夹…',
     noFonts: '该文件夹中没有找到受支持的字体文件。',
     fontsFound: '共找到 {count} 个字体文件',
@@ -267,7 +303,22 @@ const zh: HostMessages = {
     detected: '已识别的字体',
     applyHint: '向该文件夹添加字体后，下次打开或新建图纸时即可使用。',
     getFonts: '从 GitHub 下载字体',
-    scanFailed: '无法读取该文件夹：'
+    scanFailed: '无法读取该文件夹：',
+    dlTitle: '下载字体',
+    dlDesc: '将在线字体仓库（GitHub）中的字体下载到本机文件夹，离线时也能正常显示文字。',
+    dlStart: '开始下载',
+    dlPreparing: '正在获取字体列表…',
+    dlSummary: '待下载 {count} 个字体文件 · 已存在 {skipped} 个',
+    dlNone: '在线字体库中的字体已全部存在于该文件夹。',
+    dlDone: '已下载 {count} 个字体文件 · 跳过 {skipped} 个',
+    dlCancelled: '下载已取消 — 已完成 {count} 个文件',
+    dlFailed: '{count} 个文件下载失败：',
+    dlNetworkHint:
+      '无法访问字体仓库（GitHub / jsDelivr）。请检查网络连接或 VPN/代理设置后重试。',
+    dlRetry: '重试',
+    dlCancelDownload: '取消下载',
+    dlClose: '关闭',
+    dlUseFolder: '使用该文件夹'
   },
   welcome: {
     subtitle: '打开 DWG 或 DXF 图纸，开始高效的 CAD 工作',
@@ -363,6 +414,8 @@ const ja: HostMessages = {
     notConfigured:
       'ローカルフォントフォルダーが設定されていません。フォントはオンラインリポジトリから読み込まれます。',
     desktopOnly: 'ローカルフォントフォルダーはデスクトップ版でのみ使用できます。',
+    localBenefit:
+      'ローカルフォントを使うと図面をより速く開け、完全にオフラインで動作します。設定しない場合、必要なフォントは都度ネットワークからダウンロードされます。',
     scanning: 'フォルダーをスキャンしています…',
     noFonts: 'このフォルダーには対応するフォントファイルがありません。',
     fontsFound: '{count} 個のフォントファイルが見つかりました',
@@ -372,7 +425,23 @@ const ja: HostMessages = {
     applyHint:
       'フォルダーに追加したフォントは、次に図面を開くか新規作成したときに反映されます。',
     getFonts: 'GitHub からフォントをダウンロード',
-    scanFailed: 'このフォルダーを読み取れませんでした：'
+    scanFailed: 'このフォルダーを読み取れませんでした：',
+    dlTitle: 'フォントをダウンロード',
+    dlDesc:
+      'オンラインフォントリポジトリ（GitHub）からフォントをダウンロードし、オフラインでも図面を正しく表示できるようにします。',
+    dlStart: 'ダウンロード開始',
+    dlPreparing: 'フォント一覧を取得しています…',
+    dlSummary: 'ダウンロード対象 {count} 件 · フォルダーに既存 {skipped} 件',
+    dlNone: 'オンラインカタログのフォントはすべてこのフォルダーに存在します。',
+    dlDone: '{count} 件のフォントをダウンロードしました · スキップ {skipped} 件',
+    dlCancelled: 'ダウンロードをキャンセルしました — {count} 件完了',
+    dlFailed: '{count} 件のファイルがダウンロードできませんでした：',
+    dlNetworkHint:
+      'フォントリポジトリ（GitHub / jsDelivr）に接続できません。ネットワーク接続や VPN・プロキシの設定を確認して、もう一度お試しください。',
+    dlRetry: '再試行',
+    dlCancelDownload: 'ダウンロードをキャンセル',
+    dlClose: '閉じる',
+    dlUseFolder: 'このフォルダーを使用'
   },
   welcome: {
     subtitle: 'DWG または DXF 図面を開いて、効率的な CAD 作業を始めましょう',
@@ -468,6 +537,8 @@ const ko: HostMessages = {
     notConfigured:
       '로컬 글꼴 폴더가 설정되지 않았습니다. 글꼴은 온라인 저장소에서 불러옵니다.',
     desktopOnly: '로컬 글꼴 폴더는 데스크톱 앱에서만 사용할 수 있습니다.',
+    localBenefit:
+      '로컬 글꼴을 사용하면 도면이 더 빨리 열리고 완전히 오프라인에서 작동합니다. 설정하지 않으면 필요한 글꼴을 네트워크에서 필요할 때마다 다운로드합니다.',
     scanning: '폴더를 검색하는 중…',
     noFonts: '이 폴더에서 지원되는 글꼴 파일을 찾지 못했습니다.',
     fontsFound: '글꼴 파일 {count}개를 찾았습니다',
@@ -477,7 +548,23 @@ const ko: HostMessages = {
     applyHint:
       '폴더에 추가한 글꼴은 다음에 도면을 열거나 새로 만들 때 적용됩니다.',
     getFonts: 'GitHub에서 글꼴 다운로드',
-    scanFailed: '이 폴더를 읽을 수 없습니다:'
+    scanFailed: '이 폴더를 읽을 수 없습니다:',
+    dlTitle: '글꼴 다운로드',
+    dlDesc:
+      '온라인 글꼴 저장소(GitHub)에서 글꼴을 다운로드하여 오프라인에서도 도면이 올바르게 표시되도록 합니다.',
+    dlStart: '다운로드 시작',
+    dlPreparing: '글꼴 목록을 가져오는 중…',
+    dlSummary: '다운로드할 파일 {count}개 · 이미 있음 {skipped}개',
+    dlNone: '온라인 카탈로그의 글꼴이 모두 이 폴더에 있습니다.',
+    dlDone: '글꼴 {count}개를 다운로드했습니다 · 건너뜀 {skipped}개',
+    dlCancelled: '다운로드가 취소되었습니다 — {count}개 완료',
+    dlFailed: '{count}개 파일을 다운로드하지 못했습니다:',
+    dlNetworkHint:
+      '글꼴 저장소(GitHub / jsDelivr)에 연결할 수 없습니다. 네트워크 연결 또는 VPN/프록시 설정을 확인한 후 다시 시도하세요.',
+    dlRetry: '다시 시도',
+    dlCancelDownload: '다운로드 취소',
+    dlClose: '닫기',
+    dlUseFolder: '이 폴더 사용'
   },
   welcome: {
     subtitle: 'DWG 또는 DXF 도면을 열고 효율적인 CAD 작업을 시작하세요',
@@ -573,6 +660,8 @@ const tr: HostMessages = {
     notConfigured:
       'Yerel yazı tipi klasörü ayarlanmadı. Yazı tipleri çevrimiçi depodan yüklenir.',
     desktopOnly: 'Yerel yazı tipi klasörü yalnızca masaüstü uygulamasında kullanılabilir.',
+    localBenefit:
+      'Yerel yazı tipleriyle çizimler daha hızlı açılır ve tamamen çevrimdışı çalışır. Aksi halde gereken yazı tipleri ağdan ihtiyaç anında indirilir.',
     scanning: 'Klasör taranıyor…',
     noFonts: 'Bu klasörde desteklenen yazı tipi dosyası bulunamadı.',
     fontsFound: '{count} yazı tipi dosyası bulundu',
@@ -582,7 +671,23 @@ const tr: HostMessages = {
     applyHint:
       'Klasöre eklenen yazı tipleri, bir sonraki çizim açma veya oluşturma işleminde kullanılır.',
     getFonts: 'Yazı tiplerini GitHub’dan indir',
-    scanFailed: 'Bu klasör okunamadı:'
+    scanFailed: 'Bu klasör okunamadı:',
+    dlTitle: 'Yazı tiplerini indir',
+    dlDesc:
+      'Çevrimiçi yazı tipi deposundaki (GitHub) yazı tiplerini bu bilgisayardaki bir klasöre indirin; çizimler çevrimdışıyken de doğru görüntülensin.',
+    dlStart: 'İndirmeyi başlat',
+    dlPreparing: 'Yazı tipi listesi alınıyor…',
+    dlSummary: 'İndirilecek {count} dosya · klasörde mevcut {skipped}',
+    dlNone: 'Çevrimiçi katalogtaki yazı tiplerinin tümü bu klasörde zaten var.',
+    dlDone: '{count} yazı tipi dosyası indirildi · {skipped} atlandı',
+    dlCancelled: 'İndirme iptal edildi — {count} dosya tamamlandı',
+    dlFailed: '{count} dosya indirilemedi:',
+    dlNetworkHint:
+      'Yazı tipi deposuna (GitHub / jsDelivr) ulaşılamadı. İnternet bağlantınızı veya VPN/proxy ayarlarınızı kontrol edip tekrar deneyin.',
+    dlRetry: 'Tekrar dene',
+    dlCancelDownload: 'İndirmeyi iptal et',
+    dlClose: 'Kapat',
+    dlUseFolder: 'Bu klasörü kullan'
   },
   welcome: {
     subtitle: 'Bir DWG veya DXF çizimi açın, verimli CAD çalışmaya başlayın',
@@ -678,6 +783,8 @@ const cs: HostMessages = {
     notConfigured:
       'Není nastavena místní složka fontů. Fonty se načítají z online úložiště.',
     desktopOnly: 'Místní složka fontů je dostupná pouze v desktopové aplikaci.',
+    localBenefit:
+      'S místními fonty se výkresy otevírají rychleji a fungují zcela offline. V opačném případě se potřebné fonty stahují ze sítě podle potřeby.',
     scanning: 'Prohledávání složky…',
     noFonts: 'V této složce nebyly nalezeny podporované soubory fontů.',
     fontsFound: 'Nalezeno {count} souborů fontů',
@@ -687,7 +794,23 @@ const cs: HostMessages = {
     applyHint:
       'Fonty přidané do složky se použijí při příštím otevření nebo vytvoření výkresu.',
     getFonts: 'Stáhnout fonty z GitHubu',
-    scanFailed: 'Tuto složku nelze přečíst:'
+    scanFailed: 'Tuto složku nelze přečíst:',
+    dlTitle: 'Stáhnout fonty',
+    dlDesc:
+      'Stáhněte fonty z online úložiště (GitHub) do složky v počítači, aby se výkresy zobrazovaly správně i bez připojení.',
+    dlStart: 'Spustit stahování',
+    dlPreparing: 'Načítání seznamu fontů…',
+    dlSummary: 'Ke stažení {count} souborů · ve složce již existuje {skipped}',
+    dlNone: 'Všechny fonty z online katalogu už v této složce jsou.',
+    dlDone: 'Staženo {count} souborů fontů · přeskočeno {skipped}',
+    dlCancelled: 'Stahování zrušeno — dokončeno {count} souborů',
+    dlFailed: '{count} souborů se nepodařilo stáhnout:',
+    dlNetworkHint:
+      'Úložiště fontů (GitHub / jsDelivr) je nedostupné. Zkontrolujte připojení k internetu nebo nastavení VPN/proxy a zkuste to znovu.',
+    dlRetry: 'Zkusit znovu',
+    dlCancelDownload: 'Zrušit stahování',
+    dlClose: 'Zavřít',
+    dlUseFolder: 'Použít tuto složku'
   },
   welcome: {
     subtitle: 'Otevřete výkres DWG nebo DXF a pusťte se do efektivní CAD práce',
@@ -783,6 +906,8 @@ const ar: HostMessages = {
     notConfigured:
       'لم يتم تكوين مجلد خطوط محلي. تُحمّل الخطوط من المستودع على الإنترنت.',
     desktopOnly: 'يتوفر مجلد الخطوط المحلي في تطبيق سطح المكتب فقط.',
+    localBenefit:
+      'الخطوط المحلية تجعل فتح الرسومات أسرع وتعمل دون اتصال بالإنترنت تمامًا. وبدونها، تُنزَّل الخطوط المطلوبة من الشبكة عند الحاجة.',
     scanning: 'جارٍ فحص المجلد…',
     noFonts: 'لم يتم العثور على ملفات خطوط مدعومة في هذا المجلد.',
     fontsFound: 'تم العثور على {count} ملف خط',
@@ -792,7 +917,23 @@ const ar: HostMessages = {
     applyHint:
       'تُستخدم الخطوط المضافة إلى المجلد في المرة التالية التي تفتح فيها رسمًا أو تنشئه.',
     getFonts: 'تنزيل الخطوط من GitHub',
-    scanFailed: 'تعذرت قراءة هذا المجلد:'
+    scanFailed: 'تعذرت قراءة هذا المجلد:',
+    dlTitle: 'تنزيل الخطوط',
+    dlDesc:
+      'نزّل الخطوط من المستودع عبر الإنترنت (GitHub) إلى مجلد على هذا الكمبيوتر حتى تُعرض الرسومات بشكل صحيح حتى دون اتصال.',
+    dlStart: 'بدء التنزيل',
+    dlPreparing: 'جارٍ جلب قائمة الخطوط…',
+    dlSummary: '{count} ملف للتنزيل · {skipped} موجودة مسبقًا في المجلد',
+    dlNone: 'جميع الخطوط من الكتالوج عبر الإنترنت موجودة بالفعل في هذا المجلد.',
+    dlDone: 'تم تنزيل {count} ملف خط · تم تخطي {skipped}',
+    dlCancelled: 'تم إلغاء التنزيل — اكتمل {count} ملف',
+    dlFailed: 'فشل تنزيل {count} ملف:',
+    dlNetworkHint:
+      'تعذر الوصول إلى مستودع الخطوط (GitHub / jsDelivr). تحقق من اتصال الإنترنت أو إعدادات VPN/الوكيل ثم أعد المحاولة.',
+    dlRetry: 'إعادة المحاولة',
+    dlCancelDownload: 'إلغاء التنزيل',
+    dlClose: 'إغلاق',
+    dlUseFolder: 'استخدام هذا المجلد'
   },
   welcome: {
     subtitle: 'افتح رسم DWG أو DXF وابدأ عمل CAD بكفاءة',
