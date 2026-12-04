@@ -13,6 +13,7 @@
     "dialog:allow-open",
     "dialog:allow-message",
     "fs:allow-read-file",
+    "fs:allow-read-dir",
     {
       "identifier": "fs:scope",
       "allow": ["**"]

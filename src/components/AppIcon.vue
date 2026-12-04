@@ -41,6 +41,7 @@ type IconName =
   | 'code'
   | 'bolt'
   | 'sidebar'
+  | 'font'
 
 const props = withDefaults(
   defineProps<{ name: IconName; size?: number }>(),
@@ -79,7 +80,8 @@ const ICONS: Record<IconName, string> = {
   code: '<path d="m8.6 8.2-4.4 3.8 4.4 3.8"/><path d="m15.4 8.2 4.4 3.8-4.4 3.8"/><path d="m13.4 5.4-2.8 13.2"/>',
   bolt: '<path d="M13.1 3.2 6.4 13.2h4.5l-.5 7.6 6.6-9.9h-4.5z"/>',
   sidebar:
-    '<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2"/><path d="M9.6 4.4v15.2"/>'
+    '<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2"/><path d="M9.6 4.4v15.2"/>',
+  font: '<path d="M5 19 10.4 5h3.2L19 19"/><path d="M7.1 14.4h9.8"/>'
 }
 
 const glyph = computed(() => ICONS[props.name])

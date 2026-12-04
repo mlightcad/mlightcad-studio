@@ -1,6 +1,29 @@
 export interface NavMessages {
   home: string
+  fonts: string
   about: string
+}
+
+export interface FontsMessages {
+  pageTitle: string
+  intro: string
+  folderLabel: string
+  placeholder: string
+  choose: string
+  apply: string
+  rescan: string
+  clear: string
+  notConfigured: string
+  desktopOnly: string
+  scanning: string
+  noFonts: string
+  fontsFound: string
+  shxCount: string
+  meshCount: string
+  detected: string
+  applyHint: string
+  getFonts: string
+  scanFailed: string
 }
 
 export interface WelcomeMessages {
@@ -83,6 +106,7 @@ export interface HostMessages {
   sidebar: SidebarMessages
   nav: NavMessages
   welcome: WelcomeMessages
+  fonts: FontsMessages
   about: AboutMessages
   preparing: string
   menu: MenuMessages
@@ -114,7 +138,33 @@ const en: HostMessages = {
   },
   nav: {
     home: 'Home',
+    fonts: 'Local Fonts',
     about: 'About'
+  },
+  fonts: {
+    pageTitle: 'Local Fonts',
+    intro:
+      'Load SHX and TrueType fonts from a folder on this computer. Local files are used before the online font repository.',
+    folderLabel: 'Font folder',
+    placeholder: 'Choose a folder or paste its full path',
+    choose: 'Choose folder…',
+    apply: 'Apply',
+    rescan: 'Rescan',
+    clear: 'Use online fonts only',
+    notConfigured:
+      'No local font folder configured. Fonts are loaded from the online repository.',
+    desktopOnly:
+      'A local font folder is only available in the desktop app.',
+    scanning: 'Scanning folder…',
+    noFonts: 'No supported font files were found in this folder.',
+    fontsFound: '{count} font files found',
+    shxCount: 'SHX: {count}',
+    meshCount: 'TrueType/OpenType: {count}',
+    detected: 'Detected fonts',
+    applyHint:
+      'Fonts added to the folder are picked up the next time you open or create a drawing.',
+    getFonts: 'Download fonts from GitHub',
+    scanFailed: 'Could not read this folder:'
   },
   welcome: {
     subtitle: 'Open a DWG or DXF drawing and start efficient CAD work',
@@ -194,7 +244,30 @@ const zh: HostMessages = {
   },
   nav: {
     home: '首页',
+    fonts: '本地字体',
     about: '关于'
+  },
+  fonts: {
+    pageTitle: '本地字体库',
+    intro:
+      '从本机文件夹加载 SHX 与 TrueType 字体。本地字体优先于在线字体仓库使用。',
+    folderLabel: '字体文件夹',
+    placeholder: '选择文件夹，或粘贴完整路径',
+    choose: '选择文件夹…',
+    apply: '应用',
+    rescan: '重新扫描',
+    clear: '仅使用在线字体',
+    notConfigured: '尚未配置本地字体文件夹，字体将从在线仓库加载。',
+    desktopOnly: '本地字体文件夹仅在桌面版中可用。',
+    scanning: '正在扫描文件夹…',
+    noFonts: '该文件夹中没有找到受支持的字体文件。',
+    fontsFound: '共找到 {count} 个字体文件',
+    shxCount: 'SHX：{count}',
+    meshCount: 'TrueType/OpenType：{count}',
+    detected: '已识别的字体',
+    applyHint: '向该文件夹添加字体后，下次打开或新建图纸时即可使用。',
+    getFonts: '从 GitHub 下载字体',
+    scanFailed: '无法读取该文件夹：'
   },
   welcome: {
     subtitle: '打开 DWG 或 DXF 图纸，开始高效的 CAD 工作',
@@ -274,7 +347,32 @@ const ja: HostMessages = {
   },
   nav: {
     home: 'ホーム',
+    fonts: 'ローカルフォント',
     about: '概要'
+  },
+  fonts: {
+    pageTitle: 'ローカルフォント',
+    intro:
+      'このコンピューターのフォルダーから SHX および TrueType フォントを読み込みます。ローカルファイルはオンラインのフォントリポジトリより優先されます。',
+    folderLabel: 'フォントフォルダー',
+    placeholder: 'フォルダーを選択するか、フルパスを貼り付けてください',
+    choose: 'フォルダーを選択…',
+    apply: '適用',
+    rescan: '再スキャン',
+    clear: 'オンラインフォントのみ使用',
+    notConfigured:
+      'ローカルフォントフォルダーが設定されていません。フォントはオンラインリポジトリから読み込まれます。',
+    desktopOnly: 'ローカルフォントフォルダーはデスクトップ版でのみ使用できます。',
+    scanning: 'フォルダーをスキャンしています…',
+    noFonts: 'このフォルダーには対応するフォントファイルがありません。',
+    fontsFound: '{count} 個のフォントファイルが見つかりました',
+    shxCount: 'SHX：{count}',
+    meshCount: 'TrueType/OpenType：{count}',
+    detected: '検出されたフォント',
+    applyHint:
+      'フォルダーに追加したフォントは、次に図面を開くか新規作成したときに反映されます。',
+    getFonts: 'GitHub からフォントをダウンロード',
+    scanFailed: 'このフォルダーを読み取れませんでした：'
   },
   welcome: {
     subtitle: 'DWG または DXF 図面を開いて、効率的な CAD 作業を始めましょう',
@@ -354,7 +452,32 @@ const ko: HostMessages = {
   },
   nav: {
     home: '홈',
+    fonts: '로컬 글꼴',
     about: '정보'
+  },
+  fonts: {
+    pageTitle: '로컬 글꼴',
+    intro:
+      '이 컴퓨터의 폴더에서 SHX 및 TrueType 글꼴을 불러옵니다. 로컬 파일이 온라인 글꼴 저장소보다 우선합니다.',
+    folderLabel: '글꼴 폴더',
+    placeholder: '폴더를 선택하거나 전체 경로를 붙여넣으세요',
+    choose: '폴더 선택…',
+    apply: '적용',
+    rescan: '다시 검색',
+    clear: '온라인 글꼴만 사용',
+    notConfigured:
+      '로컬 글꼴 폴더가 설정되지 않았습니다. 글꼴은 온라인 저장소에서 불러옵니다.',
+    desktopOnly: '로컬 글꼴 폴더는 데스크톱 앱에서만 사용할 수 있습니다.',
+    scanning: '폴더를 검색하는 중…',
+    noFonts: '이 폴더에서 지원되는 글꼴 파일을 찾지 못했습니다.',
+    fontsFound: '글꼴 파일 {count}개를 찾았습니다',
+    shxCount: 'SHX: {count}',
+    meshCount: 'TrueType/OpenType: {count}',
+    detected: '감지된 글꼴',
+    applyHint:
+      '폴더에 추가한 글꼴은 다음에 도면을 열거나 새로 만들 때 적용됩니다.',
+    getFonts: 'GitHub에서 글꼴 다운로드',
+    scanFailed: '이 폴더를 읽을 수 없습니다:'
   },
   welcome: {
     subtitle: 'DWG 또는 DXF 도면을 열고 효율적인 CAD 작업을 시작하세요',
@@ -434,7 +557,32 @@ const tr: HostMessages = {
   },
   nav: {
     home: 'Ana Sayfa',
+    fonts: 'Yerel Yazı Tipleri',
     about: 'Hakkında'
+  },
+  fonts: {
+    pageTitle: 'Yerel Yazı Tipleri',
+    intro:
+      'Bu bilgisayardaki bir klasörden SHX ve TrueType yazı tiplerini yükleyin. Yerel dosyalar çevrimiçi yazı tipi deposundan önce kullanılır.',
+    folderLabel: 'Yazı tipi klasörü',
+    placeholder: 'Bir klasör seçin veya tam yolu yapıştırın',
+    choose: 'Klasör seç…',
+    apply: 'Uygula',
+    rescan: 'Yeniden tara',
+    clear: 'Yalnızca çevrimiçi yazı tiplerini kullan',
+    notConfigured:
+      'Yerel yazı tipi klasörü ayarlanmadı. Yazı tipleri çevrimiçi depodan yüklenir.',
+    desktopOnly: 'Yerel yazı tipi klasörü yalnızca masaüstü uygulamasında kullanılabilir.',
+    scanning: 'Klasör taranıyor…',
+    noFonts: 'Bu klasörde desteklenen yazı tipi dosyası bulunamadı.',
+    fontsFound: '{count} yazı tipi dosyası bulundu',
+    shxCount: 'SHX: {count}',
+    meshCount: 'TrueType/OpenType: {count}',
+    detected: 'Bulunan yazı tipleri',
+    applyHint:
+      'Klasöre eklenen yazı tipleri, bir sonraki çizim açma veya oluşturma işleminde kullanılır.',
+    getFonts: 'Yazı tiplerini GitHub’dan indir',
+    scanFailed: 'Bu klasör okunamadı:'
   },
   welcome: {
     subtitle: 'Bir DWG veya DXF çizimi açın, verimli CAD çalışmaya başlayın',
@@ -514,7 +662,32 @@ const cs: HostMessages = {
   },
   nav: {
     home: 'Domů',
+    fonts: 'Místní fonty',
     about: 'O aplikaci'
+  },
+  fonts: {
+    pageTitle: 'Místní fonty',
+    intro:
+      'Načítejte fonty SHX a TrueType z místní složky. Místní soubory mají přednost před online úložištěm fontů.',
+    folderLabel: 'Složka fontů',
+    placeholder: 'Vyberte složku nebo vložte úplnou cestu',
+    choose: 'Vybrat složku…',
+    apply: 'Použít',
+    rescan: 'Znovu prohledat',
+    clear: 'Používat pouze online fonty',
+    notConfigured:
+      'Není nastavena místní složka fontů. Fonty se načítají z online úložiště.',
+    desktopOnly: 'Místní složka fontů je dostupná pouze v desktopové aplikaci.',
+    scanning: 'Prohledávání složky…',
+    noFonts: 'V této složce nebyly nalezeny podporované soubory fontů.',
+    fontsFound: 'Nalezeno {count} souborů fontů',
+    shxCount: 'SHX: {count}',
+    meshCount: 'TrueType/OpenType: {count}',
+    detected: 'Nalezené fonty',
+    applyHint:
+      'Fonty přidané do složky se použijí při příštím otevření nebo vytvoření výkresu.',
+    getFonts: 'Stáhnout fonty z GitHubu',
+    scanFailed: 'Tuto složku nelze přečíst:'
   },
   welcome: {
     subtitle: 'Otevřete výkres DWG nebo DXF a pusťte se do efektivní CAD práce',
@@ -594,7 +767,32 @@ const ar: HostMessages = {
   },
   nav: {
     home: 'الرئيسية',
+    fonts: 'خطوط محلية',
     about: 'حول'
+  },
+  fonts: {
+    pageTitle: 'الخطوط المحلية',
+    intro:
+      'حمّل خطوط SHX وTrueType من مجلد على هذا الكمبيوتر. تُستخدم الملفات المحلية قبل مستودع الخطوط على الإنترنت.',
+    folderLabel: 'مجلد الخطوط',
+    placeholder: 'اختر مجلدًا أو الصق مساره الكامل',
+    choose: 'اختيار مجلد…',
+    apply: 'تطبيق',
+    rescan: 'إعادة الفحص',
+    clear: 'استخدام الخطوط عبر الإنترنت فقط',
+    notConfigured:
+      'لم يتم تكوين مجلد خطوط محلي. تُحمّل الخطوط من المستودع على الإنترنت.',
+    desktopOnly: 'يتوفر مجلد الخطوط المحلي في تطبيق سطح المكتب فقط.',
+    scanning: 'جارٍ فحص المجلد…',
+    noFonts: 'لم يتم العثور على ملفات خطوط مدعومة في هذا المجلد.',
+    fontsFound: 'تم العثور على {count} ملف خط',
+    shxCount: 'SHX: {count}',
+    meshCount: 'TrueType/OpenType: {count}',
+    detected: 'الخطوط المكتشفة',
+    applyHint:
+      'تُستخدم الخطوط المضافة إلى المجلد في المرة التالية التي تفتح فيها رسمًا أو تنشئه.',
+    getFonts: 'تنزيل الخطوط من GitHub',
+    scanFailed: 'تعذرت قراءة هذا المجلد:'
   },
   welcome: {
     subtitle: 'افتح رسم DWG أو DXF وابدأ عمل CAD بكفاءة',
