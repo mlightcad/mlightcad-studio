@@ -20,6 +20,10 @@
       "allow": ["**"]
     },
     "store:default",
+    {
+      "identifier": "http:default",
+      "allow": [{ "url": "http://*:*" }, { "url": "https://*:*" }]
+    },
     "window-state:default",
     "opener:default",
     "os:allow-locale"

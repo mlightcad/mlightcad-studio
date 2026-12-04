@@ -105,15 +105,18 @@ const loadCadViewer = async () => {
     { AcApI18n },
     { registerLibreDwgConverter },
     { initializeLocale, setCoreLocale, isApplyingCoreLocale },
-    { MlCadViewer: Viewer, i18n }
+    { MlCadViewer: Viewer, i18n },
+    { installNativeLlmTransport }
   ] = await Promise.all([
     import('@mlightcad/cad-simple-viewer'),
     import('@mlightcad/cad-simple-viewer/file-open-panel'),
     import('./registerLibreDwg'),
     import('./locale'),
-    import('@mlightcad/cad-editor')
+    import('@mlightcad/cad-editor'),
+    import('./desktop/llmTransport')
   ])
 
+  await installNativeLlmTransport()
   // Isolate this app's persisted prefs from other cad-* apps sharing the origin.
   AcApSettingManager.configure({
     storageKey: 'mlightcad.settings.mlightcad-studio'
